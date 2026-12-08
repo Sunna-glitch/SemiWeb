@@ -47,6 +47,18 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* reserva siempre el hueco de la barra de scroll: evita que la maquetación
+     salte de 15 px al navegar entre páginas con y sin scroll */
+  scrollbar-gutter: stable;
+
+  /* scrollbar oculta (el gutter sigue reservado, así el topbar no salta) */
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 body {
@@ -483,6 +495,14 @@ img {
   color: #8a97a8;
 }
 
+/* quita la "X" nativa de los navegadores (usamos la nuestra) */
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 .search-input:focus {
   outline: none;
   background: var(--white);
@@ -763,6 +783,57 @@ img {
   font-size: 0.95rem;
   color: rgba(255, 255, 255, 0.65);
   font-weight: 500;
+}
+
+/* ---------- transición de círculo ---------- */
+
+.circle-wipe-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.circle-wipe {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: calc(var(--cr) * 2);
+  height: calc(var(--cr) * 2);
+  margin-left: calc(var(--cr) * -1);
+  margin-top: calc(var(--cr) * -1);
+  background: var(--navy);
+  /* el círculo es el recurso de la transición, no un borde de interfaz */
+  border-radius: 50%;
+  transform: scale(0);
+  will-change: transform;
+}
+
+.circle-wipe--closing {
+  animation: circleClose 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.circle-wipe--opening {
+  animation: circleOpen 0.55s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes circleClose {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(2);
+  }
+}
+
+@keyframes circleOpen {
+  from {
+    transform: scale(2);
+  }
+  to {
+    transform: scale(0);
+  }
 }
 
 /* ---------- responsive ---------- */

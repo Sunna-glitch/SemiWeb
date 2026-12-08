@@ -53,7 +53,8 @@ export default function Assignments() {
                 </svg>
               </span>
               <input
-                type="search"
+                type="text"
+                role="searchbox"
                 className="search-input"
                 placeholder="Buscar por título o contenido…"
                 value={query}
@@ -72,11 +73,7 @@ export default function Assignments() {
               )}
             </div>
 
-            <p className="results-note" aria-live="polite">
-              {isFiltering
-                ? `${filtered.length} de ${totalAssignments} asignaciones coinciden con “${query.trim()}”`
-                : `Mostrando las ${totalAssignments} asignaciones`}
-            </p>
+
           </div>
         </header>
 

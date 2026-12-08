@@ -64,7 +64,7 @@ export default function AssignmentDetail() {
           <div className="detail-rule reveal reveal-3" aria-hidden="true" />
 
           <section className="reflection">
-            <p className="reflection-label reveal reveal-4">Reflexión</p>
+            <p className="reflection-label reveal reveal-4">Que aprendí</p>
             <p className="reflection-text reveal reveal-4">
               {assignment.reflection}
             </p>

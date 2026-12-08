@@ -1,7 +1,19 @@
 import { Link } from 'react-router-dom'
 import PageTransition from '../components/PageTransition.jsx'
+import { useCircleTransition } from '../components/CircleTransition.jsx'
 
 export default function Home() {
+  const go = useCircleTransition()
+
+  const handleVerRecuperacion = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    e.preventDefault()
+    go('/recuperacion', {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    })
+  }
+
   return (
     <PageTransition>
       <section className="container hero">
@@ -17,7 +29,11 @@ export default function Home() {
         </p>
 
         <div className="hero-actions reveal reveal-4">
-          <Link to="/recuperacion" className="btn btn-primary">
+          <Link
+            to="/recuperacion"
+            className="btn btn-primary"
+            onClick={handleVerRecuperacion}
+          >
             Ver recuperación
             <span className="btn-arrow btn-arrow-right" aria-hidden="true">
               →
